@@ -13,7 +13,7 @@ log = logging.getLogger("weather")
 mcp = MCPServer("weather")
 
 NWS_API_BASE = "https://api.weather.gov"
-USER_AGENT = "weather-mcp/1.0 (hellboy87548@gmail.com)"
+USER_AGENT = "weather-mcp/1.0 (your_email@example.com)"
 
 #data calls and structuring
 async def make_nws_request(url: str) -> dict[str, Any] | None:
