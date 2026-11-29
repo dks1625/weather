@@ -82,6 +82,10 @@ Forecast: {period["detailedForecast"]}
 
     return "\n---\n".join(forecasts)
 
+def main() -> None:
+    """Entry point used by the `weather` script: run the server over STDIO."""
+    mcp.run(transport="stdio")
+
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    main()

@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from weather!")
+from weather.weather import main
+
+__all__ = ["main"]
