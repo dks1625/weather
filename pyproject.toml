@@ -1,10 +1,11 @@
 [project]
 name = "weather"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP server exposing US National Weather Service alerts and forecasts as tools for AI assistants"
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
+    "httpx2",
     "mcp[cli]>=2.3.0",
 ]
 
