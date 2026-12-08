@@ -1,17 +1,36 @@
 [project]
 name = "weather"
-version = "0.1.0"
-description = "MCP server exposing US National Weather Service alerts and forecasts as tools for AI assistants"
+version = "0.2.0"
+description = "Weather MCP server with STDIO and Streamable HTTP transports, plus an optional LLM agent client."
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
-    "httpx2",
-    "mcp[cli]>=2.3.0",
+    "httpx2>=2.16.2,<3.0.0",
+    "mcp[cli]>=2.3.0,<3.0.0",
+    "openai>=1.0.0,<3.0.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+    "uvicorn>=0.30.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<10.0.0",
+    "pytest-asyncio>=0.23.0,<2.0.0",
+    "ruff>=0.6.0,<1.0.0",
 ]
 
 [project.scripts]
-weather = "weather:main"
+weather-mcp = "weather.main:main"
+weather-agent = "weather.agent:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

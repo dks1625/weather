@@ -1,3 +1,1 @@
-from weather.weather import main
-
-__all__ = ["main"]
+"""Weather MCP server package."""

@@ -1,0 +1,13 @@
+services:
+  weather-mcp:
+    build: .
+    image: weather-mcp:local
+    env_file:
+      - .env
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8000
+      MCP_ALLOWED_HOSTS: localhost:8000,127.0.0.1:8000,localhost,127.0.0.1
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
